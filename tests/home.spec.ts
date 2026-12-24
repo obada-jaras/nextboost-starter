@@ -1,0 +1,22 @@
+import { expect, test } from "@playwright/test";
+test("falls back to Arabic and persists language and theme", async ({ page, context, baseURL }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await context.addCookies([{ name: "NEXT_LOCALE", value: "invalid", url: baseURL! }]);
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.goto("/");
+  const html = page.locator("html");
+  await expect(html).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading")).toHaveText("مرحبا بالعالم!");
+  await expect(html).toHaveAttribute("data-theme", "dark");
+  await page.getByRole("button", { name: "تبديل المظهر" }).click();
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "English" }).click();
+  await expect(html).toHaveAttribute("dir", "ltr");
+  await page.reload();
+  await expect(page.getByRole("heading")).toHaveText("Hello, World!");
+  await expect(html).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "العربية" }).click();
+  await expect(html).toHaveAttribute("lang", "ar");
+  expect(errors).toEqual([]);
+});

@@ -1,135 +1,44 @@
 # NextBoost Starter
 
-A lightweight, ready-to-use, and fast-deploying Next.js starter template packed with essential tools for modern web applications. It streamlines development with Next.js, optimized configurations, and pre-integrated features for authentication, styling, theming, and database management.
+Next.js App Router, TypeScript, Tailwind, next-intl and next-themes with optional Clerk and Convex.
+Arabic is the default. English is available on the home page.
 
-## ⚡ Features
+## Run locally
 
-- 🚀 **Next.js** – The latest Next.js framework with App Router support.
-- 📜 **TypeScript** – Type-safe development.
-- ⚡ **Bun** – Fast package manager and runtime.
-- 🔑 **Clerk** – Authentication and user management.
-- 📡 **Convex** – Serverless database with real-time queries.
-- 💨 **TailwindCSS v4** – Modern utility-first styling.
-- 🌍 **next-intl** – Internationalization and localization.
-- 🎨 **next-themes** – Dark mode and theme switching.
-- 🧩 **ShadCN/UI** – Pre-built and customizable UI components.
-- ✅ **ESLint & Prettier** – Code quality and formatting enforcement.
-
-## 🏗️ Project Structure
-
-```
-.
-├── .env.example          # Environment variables example
-├── .gitignore
-├── .prettierrc
-├── bun.lock
-├── eslint.config.mjs
-├── next.config.mjs
-├── package.json
-├── tsconfig.json
-│
-├── convex/               # Convex serverless functions
-│   ├── tasks.ts
-│
-├── messages/             # Localization files
-│   ├── ar.json
-│   ├── en.json
-│
-├── public/               # Static assets
-│   ├── file.svg
-│   ├── globe.svg
-│
-├── src/
-    ├── app/              # Next.js App Router
-    │   ├── layout.tsx
-    │   ├── page.tsx
-    │
-    ├── components/
-    │   ├── site/
-    │   │   ├── convex-client-provider.tsx
-    │   │   ├── theme-provider.tsx
-    │   ├── ui/
-    │       ├── button.tsx
-    │
-    ├── i18n/             # Internationalization
-    │   ├── config.ts
-    │   ├── request.ts
-    │
-    ├── lib/              # Utility functions
-    │   ├── utils.ts
-    │
-    ├── services/         # App services
-        ├── locale.ts
-```
-
-## 🚀 Getting Started
-
-### **1️⃣ Installation**
-
-First, clone the repository and install dependencies using Bun:
+Use Node 24 and Bun 1.5.0. From the repository root run:
 
 ```sh
-git clone https://github.com/obada-jaras/nextboost-starter.git
-cd nextboost-starter
-bun install
-```
-
-### **2️⃣ Environment Setup**
-
-Create a `.env.local` file and configure your environment variables based on `.env.example`.
-
-### **3️⃣ Running the Development Server**
-
-Start the Next.js development server:
-
-```sh
+bun install --frozen-lockfile
 bun run dev
-bun run dev --turbo
 ```
 
-**Convex:** To connect to Convex and regenerate `convex/_generated` (api, server types), run `npx convex dev` in a separate terminal and follow the prompts. The app can build without it using the committed generated stubs.
+Open http://localhost:3000. The public demo works without accounts or environment files.
+When creating a project, rename the package and update metadata, messages and branding.
 
-### **4️⃣ Build and Run in Production**
+## Enable authentication and data
+
+1. Copy .env.example to .env.local. Set both Clerk keys from a development application. Leave Convex variables empty for Clerk alone.
+2. For Convex, enable the Clerk Convex integration with application ID convex. Set CLERK_JWT_ISSUER_DOMAIN to the issuer URL in the Convex development dashboard. Run bunx convex dev to select a development project and populate the deployment URL. If prompted for the issuer during initial setup, set it there and rerun. Restart Next.js.
+3. Run bun run codegen against the configured development deployment after backend changes. Commit convex/_generated. Never commit .env.local.
+4. Verify sign-in and sign-out with development accounts. The sample viewer.current query returns the authenticated token identifier. Test it with two accounts before releasing a connected app.
+
+For production use separate Clerk keys, Convex URL and issuer. Set public variables before building.
+Deploy Convex functions separately. Review existing tasks:get clients and stored data before deploying over an earlier version. This starter removes that function and performs no data migration.
+
+[Clerk and Convex setup](https://docs.convex.dev/auth/clerk)
+
+## Verify
 
 ```sh
-bun run preview
+bun run format-check
+bun run lint
+bun run typecheck
+bun run test
+bun run build
+bunx playwright install chromium
+bun run test:e2e
 ```
 
----
-
-## 🛠️ Tech Stack
-
-| Tool            | Purpose                                    |
-| --------------- | ------------------------------------------ |
-| Next.js         | React framework for web applications       |
-| Clerk           | Authentication and user management         |
-| Convex          | Serverless database with real-time updates |
-| Bun             | Ultra-fast package manager and runtime     |
-| TypeScript      | Statically-typed JavaScript                |
-| next-intl       | Internationalization & translations        |
-| next-themes     | Dark mode and theme switching              |
-| TailwindCSS v4  | Utility-first CSS framework                |
-| ESLint/Prettier | Code quality and formatting                |
-| ShadCN/UI       | Pre-built UI components                    |
-
----
-
-## 💡 Why Use NextBoost Starter?
-
-- ✅ Fast to set up, ready to ship – just clone & start coding.
-- ✅ Pre-configured authentication, database, and theming.
-- ✅ Built-in support for i18n, dark mode, and UI components.
-- ✅ Optimized with Bun & TypeScript for speed and stability.
-- ✅ Enforced best practices with ESLint & Prettier.
-
----
-
-## 📄 License
-
-This project is open-source under the [MIT License](https://opensource.org/licenses/MIT).
-
----
-
-## 🤝 Contributions
-
-Contributions are highly encouraged! Whether it’s fixing bugs, improving docs, or adding features, we’d love your help.
+Run browser checks with the public demo configuration. Playwright starts the built server on port 3187.
+Use bun run start after building or bun run preview to build and serve together.
+Run bun run format to apply formatting. See [project notes](docs/README.md) and [MIT license](LICENSE).

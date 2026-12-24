@@ -1,9 +1,1 @@
-{
-  "Sample": {
-    "greeting": "مرحبا بالعالم!",
-    "switchToDark": "تبديل إلى الوضع الداكن",
-    "switchToLight": "تبديل إلى الوضع الفاتح",
-    "switchToArabic": "العربية",
-    "switchToEnglish": "الإنجليزية"
-  }
-}
+{ "Sample": { "greeting": "مرحبا بالعالم!", "toggleTheme": "تبديل المظهر" } }
