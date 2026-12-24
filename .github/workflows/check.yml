@@ -1,5 +1,8 @@
 name: Checks
 on: [push, pull_request]
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -23,5 +26,12 @@ jobs:
       - run: bun run typecheck
       - run: bun run test
       - run: bun run build
-      - run: bunx playwright install --with-deps chromium
+      - run: bunx playwright install --with-deps chromium webkit
       - run: bun run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: browser-traces
+          path: test-results/**/*.zip
+          if-no-files-found: ignore
+          retention-days: 5

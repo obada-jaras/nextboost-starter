@@ -13,7 +13,11 @@
     "typecheck": "tsc --noEmit && tsc -p convex --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "codegen": "convex codegen"
+    "codegen": "convex codegen",
+    "check": "bun run format-check && bun run lint && bun run typecheck && bun run test",
+    "convex:check": "node scripts/convex.mjs",
+    "convex:dev": "node scripts/convex.mjs dev",
+    "test:auth": "node --env-file-if-exists=.env.local node_modules/@playwright/test/cli.js test --config playwright.auth.config.ts"
   },
   "dependencies": {
     "@clerk/localizations": "4.30.0",
@@ -31,10 +35,14 @@
     "tailwindcss-animate": "1.0.7"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@clerk/testing": "2.3.22",
+    "@playwright/test": "1.66.1",
     "@tailwindcss/postcss": "4.3.5",
     "@types/node": "24.19.5",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "convex-test": "0.0.76",
     "eslint": "10.17.0",
     "eslint-config-next": "16.5.3",
     "eslint-config-prettier": "10.2.0",
@@ -42,9 +50,7 @@
     "prettier": "3.10.3",
     "tailwindcss": "4.3.5",
     "typescript": "6.0.3",
-    "@playwright/test": "1.66.1",
-    "vitest": "5.1.2",
-    "convex-test": "0.0.76"
+    "vitest": "5.1.2"
   },
   "packageManager": "bun@1.5.0",
   "engines": {

@@ -1,1 +1,4 @@
-{ "Sample": { "greeting": "Hello, World!", "toggleTheme": "Toggle theme" } }
+{
+  "Sample": { "greeting": "Hello, World!", "toggleTheme": "Toggle theme", "system": "System theme" },
+  "Recovery": { "missing": "Page not found", "error": "Something went wrong", "retry": "Try again", "home": "Home" }
+}

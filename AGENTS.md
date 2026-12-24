@@ -28,3 +28,5 @@ Check old records and callers before changing schemas. Prefer additive, backward
 Ask before production writes, destructive migrations or deployments. Never commit secrets or personal data.
 Regenerate convex/_generated with bun run codegen against development and commit the result.
 Run the checks listed in README.md. Report failures and checks skipped. See docs/AI_TOOLING.md for optional integrations.
+
+Before Convex writes, verify the dedicated dev target with bun run convex:check and confirm it belongs to this project. Use bun run convex:dev. Never auto-select shared anonymous deployments.

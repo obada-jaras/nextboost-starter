@@ -1,1 +1,9 @@
-{ "Sample": { "greeting": "مرحبا بالعالم!", "toggleTheme": "تبديل المظهر" } }
+{
+  "Sample": { "greeting": "مرحبا بالعالم!", "toggleTheme": "تبديل المظهر", "system": "مظهر النظام" },
+  "Recovery": {
+    "missing": "الصفحة غير موجودة",
+    "error": "حدث خطأ",
+    "retry": "حاول مرة أخرى",
+    "home": "الصفحة الرئيسية"
+  }
+}

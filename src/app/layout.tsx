@@ -12,8 +12,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const locale = parseLocale(await getLocale());
   const clerk = process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY;
   const url = process.env.NEXT_PUBLIC_CONVEX_URL;
-  if (Boolean(clerk) !== Boolean(process.env.CLERK_SECRET_KEY)) throw new Error("Configure both Clerk keys");
-  if (url && !clerk) throw new Error("Configure Clerk before enabling Convex");
   const content = (
     <NextIntlClientProvider>
       {url ? <ConvexClientProvider url={url}>{children}</ConvexClientProvider> : children}
